@@ -8,6 +8,19 @@ const generateRandomPassword = () => {
   return "Password123"; // Static default password
 };
 
+export const getAllUsers = async (req, res) => {
+  try {
+    const users = await prisma.user.findMany({
+      where: { role: "USER" },
+      select: { id: true, name: true, email: true }
+    });
+    res.status(200).json({ users });
+  } catch (error) {
+    console.error("Get All Users Error:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
 export const createUser = async (req, res) => {
   try {
     const { name, email } = req.body;

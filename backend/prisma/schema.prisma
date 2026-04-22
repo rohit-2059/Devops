@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -14,15 +8,139 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  password  String
-  role      Role     @default(USER)
-  createdAt DateTime @default(now())
+  id              Int              @id @default(autoincrement())
+  name            String
+  email           String           @unique
+  password        String
+  role            Role             @default(USER)
+  createdAt       DateTime         @default(now())
+  testAssignments TestAssignment[]
+}
+
+model Test {
+  id                 Int              @id @default(autoincrement())
+  title              String
+  description        String?          @db.Text
+  testType           TestType         @default(MCQ)
+  difficulty         Difficulty       @default(EASY)
+  tags               String?          
+  // Phase 1
+  totalMarks         Int?
+  totalQuestions     Int?
+
+  // Scheduling
+  startDate          DateTime?
+  endDate            DateTime?
+  duration           Int?             
+  timeWindow         String?
+  
+  // Rules
+  tabSwitchingPolicy TabSwitchPolicy  @default(ALLOWED)
+  webcamProctoring   Boolean          @default(false)
+  microphoneProctoring Boolean        @default(false)
+  screenSharing      Boolean          @default(false)
+  shuffleQuestions   Boolean          @default(false)
+  autoSubmit         Boolean          @default(true)
+  negativeMarking    Boolean          @default(false)
+  maxAttempts        Int              @default(1)
+  
+  // Publishing
+  status             PublishStatus    @default(DRAFT)
+  
+  // Relations
+  assignments        TestAssignment[]
+  questions          Question[]
+  createdAt          DateTime         @default(now())
+}
+
+model Question {
+  id               Int      @id @default(autoincrement())
+  testId           Int
+  test             Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  type             TestType 
+  
+  // Shared
+  marks            Float    @default(1)
+  negativeMarks    Float    @default(0) 
+  
+  // MCQ specific
+  questionText     String?  @db.Text
+  options          String?  @db.Text 
+  correctAnswer    String?  
+  
+  // Coding specific
+  problemStatement String?  @db.Text
+  inputFormat      String?  @db.Text
+  outputFormat     String?  @db.Text
+  constraints      String?  @db.Text
+  sampleTestCases  String?  @db.Text 
+  hiddenTestCases  String?  @db.Text 
+  supportedLangs   String?  
+  timeLimit        Float?   
+  memoryLimit      Int?     
+  
+  createdAt        DateTime @default(now())
+}
+
+model TestAssignment {
+  id        Int        @id @default(autoincrement())
+  testId    Int
+  userId    Int
+  status    TestStatus @default(PENDING)
+  score     Float?
+  breakdown String?    @db.Text
+  startedAt DateTime?
+  completedAt DateTime?
+  test      Test       @relation(fields: [testId], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionNote String?    @db.Text
+  createdAt DateTime   @default(now())
+  events    ProctorEvent[]
+
+  @@unique([testId, userId])
 }
 
 enum Role {
   ADMIN
   USER
+}
+
+enum TestStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  TERMINATED
+}
+
+model ProctorEvent {
+  id              Int       @id @default(autoincrement())
+  assignmentId    Int
+  eventType       String    
+  timestamp       DateTime  @default(now())
+  details         String?   @db.Text
+  assignment      TestAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+enum TestType {
+  MCQ
+  CODING
+  HYBRID
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum TabSwitchPolicy {
+  ALLOWED
+  RESTRICTED
+  MONITORED
 }
