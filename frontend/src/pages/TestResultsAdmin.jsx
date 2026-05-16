@@ -61,6 +61,18 @@ const TestResultsAdmin = () => {
         fetchDetailedResult(assignment.id);
     };
 
+    const handlePublishResults = async () => {
+        if (!window.confirm("Are you sure you want to release these results to candidates?")) return;
+        try {
+            await axios.put(`http://localhost:5000/api/tests/${testId}/publish-results`);
+            setTestMeta({...testMeta, resultsPublished: true});
+            alert("Results published successfully!");
+        } catch (err) {
+            console.error(err);
+            alert("Failed to publish results.");
+        }
+    };
+
     const closeDetailedModal = () => {
         setSelectedAssignment(null);
         setDetailedResult(null);
@@ -170,6 +182,14 @@ const TestResultsAdmin = () => {
                             className="bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-md pl-9 pr-4 py-2 w-64 focus:outline-none focus:ring-1 focus:ring-slate-400"
                         />
                     </div>
+                    {!testMeta?.resultsPublished && testMeta?.status === 'PUBLISHED' && (
+                        <button 
+                            onClick={handlePublishResults}
+                            className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium shadow-sm transition-colors"
+                        >
+                            <CheckCircle size={16} /> Release Results
+                        </button>
+                    )}
                     <button 
                         onClick={exportGlobalCSV}
                         className="flex items-center gap-2 bg-slate-950 hover:bg-slate-800 text-white px-4 py-2 rounded-md text-sm font-medium shadow-sm transition-colors"

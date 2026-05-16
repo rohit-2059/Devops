@@ -1,0 +1,5 @@
+AI-Powered Online Assessment Platform
+
+This project is a web-based assessment system for coding and MCQ tests. It includes a React frontend, an Express backend, and Prisma with MySQL for data storage. The platform supports role-based login, admin user management, and a student dashboard for taking tests and viewing results.
+
+Current work focuses on expanding test schemas, building the test-taking experience, and adding AI-based evaluation for coding submissions.

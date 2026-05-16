@@ -35,6 +35,8 @@ docker run -d -p 6379:6379 --name antigravity_redis redis:7-alpine
 # If container already exists but is stopped:
 docker start antigravity_redis
 
+
+
 # Check it's running:
 docker ps --filter name=antigravity_redis
 ```
@@ -107,3 +109,4 @@ docker stop antigravity_redis
 ```powershell
 docker restart antigravity_redis
 ```
+docker start antigravity_redis

@@ -358,10 +358,10 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
     };
 
     return (
-        <div className="flex bg-white rounded-2xl border border-slate-200 shadow-sm min-h-[700px] h-[calc(100vh-140px)] overflow-hidden">
+        <div className="fixed inset-0 z-50 flex bg-white overflow-hidden">
             
             {/* Sidebar Stepper */}
-            <div className="w-72 bg-[#FAFAFA] border-r border-slate-200/80 shrink-0 flex flex-col z-10 hidden md:flex">
+            <div className="w-80 bg-white border-r border-slate-200 shrink-0 flex flex-col z-10 hidden md:flex pt-6">
                 <div className="p-6 border-b border-slate-200/60 pb-8">
                     <button 
                         onClick={onBack} 
@@ -392,7 +392,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                 disabled={isDisabled}
                                 className={`w-full flex items-center justify-between p-3 rounded-xl transition-all text-left ${
                                     isActive 
-                                        ? 'bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-slate-200/80 text-indigo-700' 
+                                        ? 'bg-white shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-slate-200/80 text-black' 
                                         : isPast 
                                             ? 'hover:bg-slate-100 text-slate-600 cursor-pointer border border-transparent' 
                                             : 'text-slate-400 opacity-60 cursor-not-allowed border border-transparent'
@@ -400,15 +400,15 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                             >
                                 <div className="flex items-center gap-3">
                                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                                        isActive ? 'bg-indigo-50 text-indigo-600' : 
-                                        isPast ? 'bg-emerald-50 text-emerald-500' : 
+                                        isActive ? 'bg-slate-50 text-slate-900' : 
+                                        isPast ? 'bg-slate-50 text-slate-500' : 
                                         'bg-slate-100 text-slate-400'
                                     }`}>
-                                        {isPast ? <CheckCircle size={16} className="text-emerald-500" /> : phase.icon}
+                                        {isPast ? <CheckCircle size={16} className="text-slate-500" /> : phase.icon}
                                     </div>
                                     <div>
-                                        <div className={`text-xs font-semibold uppercase tracking-wider mb-0.5 ${isActive ? 'text-indigo-400' : isPast ? 'text-emerald-400' : 'text-slate-400'}`}>Step {idx + 1}</div>
-                                        <div className={`text-sm font-medium ${isActive ? 'text-indigo-900' : 'text-inherit'}`}>{phase.label}</div>
+                                        <div className={`text-xs font-semibold uppercase tracking-wider mb-0.5 ${isActive ? 'text-slate-500' : isPast ? 'text-emerald-400' : 'text-slate-400'}`}>Step {idx + 1}</div>
+                                        <div className={`text-sm font-medium ${isActive ? 'text-black' : 'text-inherit'}`}>{phase.label}</div>
                                     </div>
                                 </div>
                             </button>
@@ -449,7 +449,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     <label className="block text-sm font-semibold mb-2 text-slate-700">Assessment Name <span className="text-red-500">*</span></label>
                                     <input 
                                         disabled={isLive} 
-                                        className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm transition-all focus:bg-white focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:opacity-60" 
+                                        className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm transition-all focus:bg-white focus:outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-200 disabled:opacity-60" 
                                         value={basicInfo.title} 
                                         onChange={e=>setBasicInfo({...basicInfo, title: e.target.value})} 
                                         placeholder="e.g. Senior Frontend React Assessment" 
@@ -461,7 +461,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                         <input 
                                             disabled={isLive} 
                                             type="number" min="1" 
-                                            className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm transition-all focus:bg-white focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:opacity-60" 
+                                            className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm transition-all focus:bg-white focus:outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-200 disabled:opacity-60" 
                                             value={basicInfo.duration} 
                                             onChange={e=>setBasicInfo({...basicInfo, duration: e.target.value})} 
                                         />
@@ -471,7 +471,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                         <div className="relative">
                                             <select 
                                                 disabled={isLive} 
-                                                className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm appearance-none cursor-pointer transition-all focus:bg-white focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:opacity-60" 
+                                                className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm appearance-none cursor-pointer transition-all focus:bg-white focus:outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-200 disabled:opacity-60" 
                                                 value={testType} 
                                                 onChange={e=>setTestType(e.target.value)}
                                             >
@@ -488,7 +488,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     <textarea 
                                         disabled={isLive} 
                                         rows="4" 
-                                        className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm transition-all focus:bg-white focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:opacity-60 resize-none" 
+                                        className="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-sm transition-all focus:bg-white focus:outline-none focus:border-slate-500 focus:ring-4 focus:ring-slate-200 disabled:opacity-60 resize-none" 
                                         value={basicInfo.description} 
                                         onChange={e=>setBasicInfo({...basicInfo, description: e.target.value})}
                                         placeholder="Provide clear instructions for the candidates..."
@@ -502,19 +502,19 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                             <div className="space-y-6 relative animate-in fade-in">
                                 
                                 {/* Stat Bar */}
-                                <div className="flex gap-4 p-4 bg-indigo-50 border border-indigo-100 rounded-xl mb-6 items-center">
-                                    <div className="flex-1 flex justify-between items-center px-4 border-r border-indigo-200/50">
-                                        <span className="text-sm font-medium text-indigo-800">Total Questions</span>
-                                        <span className="text-xl font-bold text-indigo-700">{questionsAdded}</span>
+                                <div className="flex gap-4 p-4 bg-slate-50 border border-slate-200 rounded-xl mb-6 items-center">
+                                    <div className="flex-1 flex justify-between items-center px-4 border-r border-slate-300/50">
+                                        <span className="text-sm font-medium text-black">Total Questions</span>
+                                        <span className="text-xl font-bold text-black">{questionsAdded}</span>
                                     </div>
-                                    <div className="flex-1 flex justify-between items-center px-4 text-indigo-800">
+                                    <div className="flex-1 flex justify-between items-center px-4 text-black">
                                         <span className="text-sm font-medium">Total Marks</span>
-                                        <span className="text-xl font-bold text-indigo-700">{totalMarksAccumulated}</span>
+                                        <span className="text-xl font-bold text-black">{totalMarksAccumulated}</span>
                                     </div>
                                     {!isLive && !showQuestionForm && (
                                         <button 
                                             onClick={() => setShowQuestionForm(true)}
-                                            className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg flex items-center gap-2 hover:bg-indigo-700 shadow-sm active:scale-95 transition-all"
+                                            className="px-4 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg flex items-center gap-2 hover:bg-black shadow-sm active:scale-95 transition-all"
                                         >
                                             <PlusCircle size={16} /> Add Question
                                         </button>
@@ -534,7 +534,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                 <button 
                                                     disabled={isLive}
                                                     onClick={() => setShowQuestionForm(true)}
-                                                    className="inline-flex items-center px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:border-indigo-300 hover:text-indigo-600 shadow-sm transition-all disabled:opacity-50"
+                                                    className="inline-flex items-center px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:border-slate-400 hover:text-slate-900 shadow-sm transition-all disabled:opacity-50"
                                                 >
                                                     <PlusCircle size={16} className="mr-2" /> Create First Question
                                                 </button>
@@ -543,7 +543,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                             questions.map((q, i) => (
                                                 <div key={i} className="p-5 bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow relative group">
                                                     <div className="flex gap-3 items-start mb-2 pr-8">
-                                                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 mt-0.5 ${q.type === 'MCQ' ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700'}`}>
+                                                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0 mt-0.5 ${q.type === 'MCQ' ? 'bg-slate-100 text-slate-700' : 'bg-slate-100 text-black'}`}>
                                                             {q.type}
                                                         </span>
                                                         <p className="text-sm font-medium text-slate-800 line-clamp-2">
@@ -551,7 +551,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                         </p>
                                                     </div>
                                                     <div className="flex gap-4 mt-4 text-xs font-medium text-slate-500">
-                                                        <span className="flex items-center gap-1"><Check size={14} className="text-emerald-500"/> {q.marks} Marks</span>
+                                                        <span className="flex items-center gap-1"><Check size={14} className="text-slate-500"/> {q.marks} Marks</span>
                                                         {q.type === 'CODING' && (
                                                             <span className="flex items-center gap-1 border-l border-slate-200 pl-4"><Code size={14} className="text-slate-400"/> {q.sampleTestCases?.length + q.hiddenTestCases?.length} Test Cases</span>
                                                         )}
@@ -570,9 +570,9 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     </div>
                                 ) : (
                                     /* Question Creator Form */
-                                    <div className="border border-indigo-200/60 rounded-2xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden animate-in zoom-in-95 duration-200">
-                                        <div className="bg-indigo-50/50 p-4 border-b border-indigo-100 flex justify-between items-center content-center">
-                                            <h3 className="font-semibold text-indigo-900">Add New Question</h3>
+                                    <div className="border border-slate-300/60 rounded-2xl bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden animate-in zoom-in-95 duration-200">
+                                        <div className="bg-slate-50/50 p-4 border-b border-slate-200 flex justify-between items-center content-center">
+                                            <h3 className="font-semibold text-black">Add New Question</h3>
                                             <button onClick={() => setShowQuestionForm(false)} className="text-slate-400 hover:text-slate-600 text-sm font-medium px-2 py-1">Cancel</button>
                                         </div>
                                         <div className="p-6 space-y-6">
@@ -581,7 +581,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                     <div className="flex-1">
                                                         <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Question Type</label>
                                                         <div className="relative">
-                                                            <select className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm appearance-none focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" value={qType} onChange={e=>setQType(e.target.value)}>
+                                                            <select className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm appearance-none focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200" value={qType} onChange={e=>setQType(e.target.value)}>
                                                                 <option value="MCQ">Multiple Choice (MCQ)</option>
                                                                 <option value="CODING">Programming (Coding)</option>
                                                             </select>
@@ -591,7 +591,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                 )}
                                                 <div className="w-32">
                                                     <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Marks</label>
-                                                    <input type="number" min="1" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" value={qMarks} onChange={e=>setQMarks(Math.max(1, e.target.value))}/>
+                                                    <input type="number" min="1" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200" value={qMarks} onChange={e=>setQMarks(Math.max(1, e.target.value))}/>
                                                 </div>
                                             </div>
 
@@ -601,7 +601,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                     <div className="absolute -left-6 top-0 bottom-0 text-slate-200/50 -z-10 text-[100px] font-black leading-none pointer-events-none select-none">M</div>
                                                     <div>
                                                         <label className="block text-sm font-medium text-slate-700 mb-2">Question Text</label>
-                                                        <textarea className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 resize-y" rows="3" value={qText} onChange={e=>setQText(e.target.value)} placeholder="What is the output of..." />
+                                                        <textarea className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 resize-y" rows="3" value={qText} onChange={e=>setQText(e.target.value)} placeholder="What is the output of..." />
                                                     </div>
                                                     <div className="grid grid-cols-2 gap-4">
                                                         {[
@@ -611,14 +611,14 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                             { id: '4', val: qOption4, set: setQOption4, req: false }
                                                         ].map(opt => (
                                                             <div key={opt.id} className="relative group">
-                                                                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-white border border-slate-200 flex items-center justify-center text-xs font-semibold text-slate-400 group-focus-within:bg-indigo-50 group-focus-within:text-indigo-600 group-focus-within:border-indigo-200 transition-colors">{opt.id}</div>
-                                                                <input className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all" value={opt.val} onChange={e=>opt.set(e.target.value)} placeholder={`Option ${opt.id} ${opt.req?'(Required)':'(Optional)'}`}/>
+                                                                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-white border border-slate-200 flex items-center justify-center text-xs font-semibold text-slate-400 group-focus-within:bg-slate-50 group-focus-within:text-slate-900 group-focus-within:border-slate-300 transition-colors">{opt.id}</div>
+                                                                <input className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition-all" value={opt.val} onChange={e=>opt.set(e.target.value)} placeholder={`Option ${opt.id} ${opt.req?'(Required)':'(Optional)'}`}/>
                                                             </div>
                                                         ))}
                                                     </div>
                                                     <div>
                                                         <label className="block text-sm font-medium text-slate-700 mb-2">Correct Option Number</label>
-                                                        <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" value={qCorrect} onChange={e=>setQCorrect(e.target.value)}>
+                                                        <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200" value={qCorrect} onChange={e=>setQCorrect(e.target.value)}>
                                                             <option value="1">Option 1</option>
                                                             <option value="2">Option 2</option>
                                                             <option value="3">Option 3</option>
@@ -634,15 +634,15 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                     <div className="absolute -left-6 top-0 bottom-0 text-slate-200/50 -z-10 text-[100px] font-black leading-none pointer-events-none select-none">C</div>
                                                     <div>
                                                         <label className="block text-sm font-medium text-slate-700 mb-2">Question Title</label>
-                                                        <input className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100" value={codingQuestionTitle} onChange={e=>setCodingQuestionTitle(e.target.value)} placeholder="e.g. Two Sum with Hash Map" />
+                                                        <input className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200" value={codingQuestionTitle} onChange={e=>setCodingQuestionTitle(e.target.value)} placeholder="e.g. Two Sum with Hash Map" />
                                                     </div>
                                                     <div>
                                                         <label className="block text-sm font-medium text-slate-700 mb-2">Problem Statement</label>
-                                                        <textarea className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 resize-y font-mono" rows="4" value={pStatement} onChange={e=>setPStatement(e.target.value)} placeholder="Write a program to..." />
+                                                        <textarea className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 resize-y font-mono" rows="4" value={pStatement} onChange={e=>setPStatement(e.target.value)} placeholder="Write a program to..." />
                                                     </div>
                                                     <div>
                                                         <label className="block text-sm font-medium text-slate-700 mb-2">Constraints</label>
-                                                        <textarea className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 resize-y font-mono text-slate-600" rows="2" value={constraints} onChange={e=>setConstraints(e.target.value)} placeholder="1 <= N <= 10^5" />
+                                                        <textarea className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 resize-y font-mono text-slate-600" rows="2" value={constraints} onChange={e=>setConstraints(e.target.value)} placeholder="1 <= N <= 10^5" />
                                                     </div>
 
                                                     <div className="space-y-4">
@@ -659,10 +659,10 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                                                 {shownCasesDraft.map((tc, idx) => (
                                                                     <div key={`shown_${idx}`} className="flex gap-3 items-start relative group">
                                                                         <div className="flex-1 space-y-2">
-                                                                            <textarea rows="2" className="w-full px-3 py-2 bg-slate-50/50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100" placeholder={`Input ${idx + 1}`} value={tc.input} onChange={(e)=>updateDraftCase(setShownCasesDraft, shownCasesDraft, idx, 'input', e.target.value)} />
+                                                                            <textarea rows="2" className="w-full px-3 py-2 bg-slate-50/50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-200" placeholder={`Input ${idx + 1}`} value={tc.input} onChange={(e)=>updateDraftCase(setShownCasesDraft, shownCasesDraft, idx, 'input', e.target.value)} />
                                                                         </div>
                                                                         <div className="flex-1 space-y-2">
-                                                                            <textarea rows="2" className="w-full px-3 py-2 bg-slate-50/50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-indigo-400 focus:ring-1 focus:ring-indigo-100" placeholder={`Expected Output ${idx + 1}`} value={tc.expectedOutput} onChange={(e)=>updateDraftCase(setShownCasesDraft, shownCasesDraft, idx, 'expectedOutput', e.target.value)} />
+                                                                            <textarea rows="2" className="w-full px-3 py-2 bg-slate-50/50 border border-slate-200 rounded-lg text-sm font-mono focus:outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-200" placeholder={`Expected Output ${idx + 1}`} value={tc.expectedOutput} onChange={(e)=>updateDraftCase(setShownCasesDraft, shownCasesDraft, idx, 'expectedOutput', e.target.value)} />
                                                                         </div>
                                                                         <button type="button" onClick={() => removeDraftCase(setShownCasesDraft, shownCasesDraft, idx)} className="mt-1 p-1.5 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-md transition-colors opacity-0 group-hover:opacity-100"><Trash2 size={16}/></button>
                                                                     </div>
@@ -698,7 +698,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                             )}
 
                                             <div className="pt-2 border-t border-slate-100">
-                                                <button className="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold cursor-pointer transition-all border-none text-sm gap-2 bg-slate-900 hover:bg-indigo-600 text-white shadow-md active:scale-[0.99] mt-2" onClick={handleAddQuestion}>
+                                                <button className="w-full inline-flex items-center justify-center px-6 py-3 rounded-xl font-bold cursor-pointer transition-all border-none text-sm gap-2 bg-slate-900 hover:bg-slate-900 text-white shadow-md active:scale-[0.99] mt-2" onClick={handleAddQuestion}>
                                                     <Check size={18}/> Push Question to Pool
                                                 </button>
                                             </div>
@@ -711,7 +711,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                         {/* PHASE 3: Security Config */}
                         {currentPhase === 3 && (
                             <div className={`space-y-4 animate-in fade-in ${isLive ? 'opacity-70 pointer-events-none' : ''}`}>
-                                <div className="p-5 bg-slate-50/50 border border-slate-200 rounded-2xl hover:border-indigo-200 transition-colors">
+                                <div className="p-5 bg-slate-50/50 border border-slate-200 rounded-2xl hover:border-slate-300 transition-colors">
                                     <label className="font-semibold text-sm text-slate-800 block mb-1">Tab Switching Policy</label>
                                     <span className="text-xs text-slate-500 block mb-4">Define application behavior when candidates switch tabs or windows.</span>
                                     <div className="relative max-w-sm">
@@ -719,7 +719,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                             disabled={isLive}
                                             value={config.tabSwitchingPolicy}
                                             onChange={(e) => setConfig({ ...config, tabSwitchingPolicy: e.target.value })}
-                                            className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm appearance-none focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                                            className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm appearance-none focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200"
                                         >
                                             <option value="ALLOWED">Allowed (No tracking)</option>
                                             <option value="MONITORED">Monitored (Log warnings only)</option>
@@ -735,12 +735,12 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     { id: 'shuffleQuestions', label: 'Shuffle Question Order', desc: 'Randomize sequence of questions for each individual candidate' },
                                     { id: 'autoSubmit', label: 'Enforce Time Limits', desc: 'Automatically submit test when the timer expires' },
                                 ].map(item => (
-                                    <label key={item.id} className={`flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-2xl transition-colors ${isLive ? '' : 'cursor-pointer hover:border-indigo-200 group'}`}>
+                                    <label key={item.id} className={`flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-2xl transition-colors ${isLive ? '' : 'cursor-pointer hover:border-slate-300 group'}`}>
                                         <div className="relative flex items-start mt-0.5">
                                             <input type="checkbox" id={item.id} disabled={isLive} 
                                                 checked={config[item.id]} 
                                                 onChange={e => setConfig({ ...config, [item.id]: e.target.checked })}
-                                                className="w-5 h-5 rounded-md border-slate-300 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0 disabled:opacity-50 transition-all cursor-pointer peer"
+                                                className="w-5 h-5 rounded-md border-slate-300 text-slate-900 focus:ring-slate-500 focus:ring-offset-0 disabled:opacity-50 transition-all cursor-pointer peer"
                                             />
                                         </div>
                                         <div>
@@ -755,7 +755,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                         {/* PHASE 4: Schedule */}
                         {currentPhase === 4 && (
                             <div className="space-y-6 animate-in fade-in">
-                                <div className="bg-indigo-50/50 border border-indigo-100 rounded-2xl p-4 text-xs text-indigo-800 flex items-start gap-2">
+                                <div className="bg-slate-50/50 border border-slate-200 rounded-2xl p-4 text-xs text-black flex items-start gap-2">
                                     <Clock size={16} className="shrink-0 mt-0.5" />
                                     <p>All times are processed in <strong>IST (Asia/Kolkata)</strong>. Immediate assessments can be started by assigned candidates as soon as they log in.</p>
                                 </div>
@@ -763,10 +763,10 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                 <div className="p-5 border border-slate-200 rounded-2xl bg-white">
                                     <label className="block text-sm font-semibold mb-4 text-slate-800">Launch Timeline Mode</label>
                                     <div className="flex flex-col sm:flex-row gap-4 mb-2">
-                                        <label className={`flex-1 flex px-4 py-3 rounded-xl border items-center cursor-pointer transition-all ${schedule.mode === 'IMMEDIATE' ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}>
+                                        <label className={`flex-1 flex px-4 py-3 rounded-xl border items-center cursor-pointer transition-all ${schedule.mode === 'IMMEDIATE' ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}>
                                             <input
                                                 disabled={isLive} type="radio" name="scheduleMode"
-                                                className="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500"
+                                                className="w-4 h-4 text-slate-900 border-slate-300 focus:ring-slate-500"
                                                 checked={schedule.mode === 'IMMEDIATE'}
                                                 onChange={() => {
                                                     const window = getImmediateWindowInIST(basicInfo.duration);
@@ -775,10 +775,10 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                             />
                                             <span className="ml-3 text-sm font-medium text-slate-800">Continuous (Always available)</span>
                                         </label>
-                                        <label className={`flex-1 flex px-4 py-3 rounded-xl border items-center cursor-pointer transition-all ${schedule.mode === 'SCHEDULED' ? 'border-indigo-600 bg-indigo-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}>
+                                        <label className={`flex-1 flex px-4 py-3 rounded-xl border items-center cursor-pointer transition-all ${schedule.mode === 'SCHEDULED' ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'}`}>
                                             <input
                                                 disabled={isLive} type="radio" name="scheduleMode"
-                                                className="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500"
+                                                className="w-4 h-4 text-slate-900 border-slate-300 focus:ring-slate-500"
                                                 checked={schedule.mode === 'SCHEDULED'}
                                                 onChange={() => setSchedule((prev) => ({ ...prev, mode: 'SCHEDULED' }))}
                                             />
@@ -791,11 +791,11 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     <div className="grid sm:grid-cols-2 gap-6 animate-in fade-in zoom-in-95 duration-200">
                                         <div>
                                             <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-slate-500">Access Opens (IST)</label>
-                                            <input disabled={isLive} type="datetime-local" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:opacity-60" value={schedule.startDate} onChange={handleStartDateChange} />
+                                            <input disabled={isLive} type="datetime-local" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-60" value={schedule.startDate} onChange={handleStartDateChange} />
                                         </div>
                                         <div>
                                             <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-slate-500">Access Closes (IST)</label>
-                                            <input disabled={isLive} type="datetime-local" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:opacity-60" value={schedule.endDate} onChange={e=>setSchedule({...schedule, endDate: e.target.value})} />
+                                            <input disabled={isLive} type="datetime-local" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 disabled:opacity-60" value={schedule.endDate} onChange={e=>setSchedule({...schedule, endDate: e.target.value})} />
                                         </div>
                                     </div>
                                 )}
@@ -810,7 +810,7 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                         <h3 className="font-semibold text-lg text-slate-800">Select Candidates</h3>
                                         <p className="text-xs text-slate-500 mt-1">Assign this assessment to registered users.</p>
                                     </div>
-                                    <div className="bg-indigo-100 text-indigo-700 font-bold text-sm px-3 py-1 rounded-full border border-indigo-200">
+                                    <div className="bg-slate-200 text-black font-bold text-sm px-3 py-1 rounded-full border border-slate-300">
                                         {selectedUsers.length} selected
                                     </div>
                                 </div>
@@ -819,8 +819,8 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     {allUsers.map(u => {
                                         const isSelected = selectedUsers.includes(u.id);
                                         return (
-                                        <div key={u.id} className={`flex items-start gap-3 p-4 border rounded-xl transition-all ${isLive ? 'opacity-70 pointer-events-none' : 'cursor-pointer'} ${isSelected ? 'bg-indigo-50 border-indigo-300 shadow-sm' : 'bg-white border-slate-200 hover:border-indigo-200 hover:shadow-sm'}`} onClick={() => toggleUser(u.id)}>
-                                            <input type="checkbox" disabled={isLive} checked={isSelected} readOnly className="mt-0.5 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer pointer-events-none" />
+                                        <div key={u.id} className={`flex items-start gap-3 p-4 border rounded-xl transition-all ${isLive ? 'opacity-70 pointer-events-none' : 'cursor-pointer'} ${isSelected ? 'bg-slate-50 border-slate-400 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'}`} onClick={() => toggleUser(u.id)}>
+                                            <input type="checkbox" disabled={isLive} checked={isSelected} readOnly className="mt-0.5 w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500 cursor-pointer pointer-events-none" />
                                             <div>
                                                 <span className="block font-medium text-sm text-slate-800 leading-none mb-1.5">{u.name}</span>
                                                 <span className="text-[11px] text-slate-500 leading-none">{u.email}</span>
@@ -846,26 +846,26 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-slate-200/80">
                                         <div>
                                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Time Limit</span>
-                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><Clock size={14} className="text-indigo-500"/>{basicInfo.duration} mins</span>
+                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><Clock size={14} className="text-slate-500"/>{basicInfo.duration} mins</span>
                                         </div>
                                         <div>
                                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Total Qs</span>
-                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><HelpCircle size={14} className="text-indigo-500"/>{questionsAdded}</span>
+                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><HelpCircle size={14} className="text-slate-500"/>{questionsAdded}</span>
                                         </div>
                                         <div>
                                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Max Score</span>
-                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><CheckCircle size={14} className="text-indigo-500"/>{totalMarksAccumulated}</span>
+                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><CheckCircle size={14} className="text-slate-500"/>{totalMarksAccumulated}</span>
                                         </div>
                                         <div>
                                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Candidates</span>
-                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><Users size={14} className="text-indigo-500"/>{selectedUsers.length} User(s)</span>
+                                            <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5"><Users size={14} className="text-slate-500"/>{selectedUsers.length} User(s)</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
-                                    <h4 className="mb-3 text-emerald-800 font-semibold text-sm flex items-center gap-2"><CheckCircle size={16}/> Readiness Checks Passed</h4>
-                                    <ul className="space-y-1.5 text-emerald-700/80 text-xs font-medium pl-6 list-disc">
+                                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <h4 className="mb-3 text-black font-semibold text-sm flex items-center gap-2"><CheckCircle size={16}/> Readiness Checks Passed</h4>
+                                    <ul className="space-y-1.5 text-black/80 text-xs font-medium pl-6 list-disc">
                                         <li>Core parameters and metadata configured</li>
                                         <li>Evaluation questions successfully validated</li>
                                         <li>Proctoring and scheduling boundaries established</li>
@@ -877,15 +877,15 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                         {/* PHASE 7: FINISH */}
                         {currentPhase === 7 && (
                             <div className="text-center py-16 px-4 animate-in zoom-in-95 duration-500 flex flex-col items-center">
-                                <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6 relative">
-                                    <div className="absolute inset-0 bg-emerald-200 rounded-full animate-ping opacity-20"></div>
-                                    <Save size={32} className="text-emerald-600 relative z-10" />
+                                <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6 relative">
+                                    <div className="absolute inset-0 bg-slate-200 rounded-full animate-ping opacity-20"></div>
+                                    <Save size={32} className="text-slate-900 relative z-10" />
                                 </div>
                                 <h2 className="text-2xl font-bold mb-3 text-slate-800">Assessment Ready!</h2>
                                 <p className="text-slate-500 mb-8 max-w-sm mx-auto text-sm">The assessment has been successfully configured and saved to your drafts. You can activate it from the dashboard.</p>
                                 {onBack && (
                                     <button 
-                                        className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all border-none bg-emerald-600 text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700 active:scale-95" 
+                                        className="inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all border-none bg-slate-900 text-white shadow-md shadow-slate-900/20 hover:bg-black active:scale-95" 
                                         onClick={onBack}
                                     >
                                         Return to Dashboard
@@ -908,9 +908,9 @@ const TestBuilder = ({ existingTestId = null, onBack }) => {
                             >
                                 Back
                             </button>
-                            {currentPhase < maxPhase ? (
+                            {currentPhase < (isLive ? maxPhase : maxPhase - 1) ? (
                                 <button 
-                                    className="px-6 py-2.5 rounded-xl font-semibold transition-all border-none text-sm bg-indigo-600 text-white shadow-sm shadow-indigo-600/20 hover:bg-indigo-700 active:scale-95 disabled:opacity-50 disabled:active:scale-100 flex items-center gap-2" 
+                                    className="px-6 py-2.5 rounded-xl font-semibold transition-all border-none text-sm bg-slate-900 text-white shadow-sm shadow-slate-900/20 hover:bg-black active:scale-95 disabled:opacity-50 disabled:active:scale-100 flex items-center gap-2" 
                                     onClick={handleNext} 
                                     disabled={currentPhase === 2 && showQuestionForm}
                                 >

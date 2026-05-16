@@ -46,6 +46,7 @@ model Test {
   
   // Publishing
   status             PublishStatus    @default(DRAFT)
+  resultsPublished   Boolean          @default(false)
   
   // Relations
   assignments        TestAssignment[]

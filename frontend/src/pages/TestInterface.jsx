@@ -508,15 +508,21 @@ const TestInterface = () => {
       }
     };
 
+    let lastInternalCopy = '';
+
     const onPaste = (event) => {
-      event.preventDefault();
-      emitEvent('PASTE_ATTEMPT');
-      addSecurityEvent('Paste action blocked.');
+      const pastedText = event.clipboardData?.getData('text') || '';
+      if (pastedText && pastedText !== lastInternalCopy) {
+        emitEvent('EXTERNAL_PASTE', 'Candidate pasted text from outside the environment.');
+        addSecurityEvent('External text paste detected. Violation logged.');
+      }
     };
 
-    const onCopy = (event) => {
-      event.preventDefault();
-      addSecurityEvent('Copy action blocked.');
+    const onCopy = () => {
+      const selection = window.getSelection().toString();
+      if (selection) {
+        lastInternalCopy = selection;
+      }
     };
 
     const onContextMenu = (event) => {
@@ -1469,19 +1475,19 @@ const TestInterface = () => {
 
                       const btnClassUnattempted = isDarkMode ? 'bg-slate-800 text-slate-300 border-slate-600 hover:border-slate-500' : 'bg-white text-gray-600 border-gray-300 hover:border-gray-400 hover:bg-gray-50';
 
+                      const baseBg = isMarked
+                        ? 'bg-amber-500 text-white border-amber-500 shadow-none'
+                        : isAttempted 
+                          ? 'bg-emerald-500 text-white border-emerald-500' 
+                          : btnClassUnattempted;
+
+                      const currentRing = isCurrent ? `ring-2 ring-blue-600 ring-offset-2 ${isDarkMode ? 'ring-offset-slate-900' : 'ring-offset-white'} z-10` : '';
+
                       return (
                         <button
                           key={q.id}
                           onClick={() => jumpToQuestion(sIdx, qIdx)}
-                          className={`flex aspect-square w-11 h-11 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold cursor-pointer border ${
-                            isCurrent 
-                              ? 'bg-blue-600 text-white border-blue-600 shadow-sm' 
-                              : isMarked
-                                ? 'bg-amber-400 text-white border-amber-400 shadow-none'
-                                : isAttempted 
-                                  ? 'bg-emerald-500 text-white border-emerald-500' 
-                                  : btnClassUnattempted
-                          }`}
+                          className={`flex aspect-square w-11 h-11 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold cursor-pointer border transition-all ${baseBg} ${currentRing}`}
                         >
                           {qIdx + 1}
                         </button>
@@ -1507,7 +1513,7 @@ const TestInterface = () => {
                 <span className="font-medium">Unattempted</span>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-3.5 h-3.5 rounded-full bg-blue-600 shrink-0"></div> 
+                <div className={`w-3.5 h-3.5 rounded-full border shrink-0 ${isDarkMode ? 'bg-slate-800 border-slate-500 ring-offset-slate-800' : 'bg-white border-gray-300 ring-offset-gray-50'} ring-2 ring-offset-1 ring-blue-600`}></div> 
                 <span className="font-medium">Current</span>
               </div>
             </div>

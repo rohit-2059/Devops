@@ -288,7 +288,7 @@ const TestManagement = () => {
                                         <div className="flex items-center gap-1.5 px-2 py-1 bg-slate-50 rounded-md border border-slate-200/60 shrink-0">
                                             <div className="flex items-center gap-1.5">
                                                 <div className={`w-1.5 h-1.5 rounded-full ${
-                                                    isLive ? (hasFutureSchedule ? 'bg-amber-400' : 'bg-emerald-500') : isExpired ? 'bg-slate-400' : isCancelled ? 'bg-rose-500' : 'bg-slate-300'
+                                                    isLive ? (hasFutureSchedule ? 'bg-amber-400' : 'bg-slate-500') : isExpired ? 'bg-slate-400' : isCancelled ? 'bg-rose-500' : 'bg-slate-300'
                                                 }`}></div>
                                                 <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-widest leading-none">
                                                     {isLive ? (hasFutureSchedule ? 'Scheduled' : 'Live') : isExpired ? 'Over' : isCancelled ? 'Cancelled' : 'Draft'}
@@ -351,7 +351,7 @@ const TestManagement = () => {
                                             {(isLive || isExpired) && (
                                                 <button 
                                                     onClick={() => window.open(isExpired ? `/admin/test/${test.id}/results` : `/admin/live/${test.id}`, '_blank')} 
-                                                    className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${isLive ? 'text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`}
+                                                    className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${isLive ? 'text-black hover:text-black hover:bg-slate-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'}`}
                                                 >
                                                     <Activity size={14} /> {isExpired ? 'Results' : 'Monitor'}
                                                 </button>

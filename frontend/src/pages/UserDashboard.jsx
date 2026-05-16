@@ -56,7 +56,7 @@ const TabButton = ({ label, count, active, onClick, icon: Icon, color }) => (
         {label}
         {count > 0 && (
             <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                active ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-200 text-slate-600'
+                active ? 'bg-slate-200 text-black' : 'bg-slate-200 text-slate-600'
             }`}>{count}</span>
         )}
     </button>
@@ -90,13 +90,13 @@ const TestCard = ({ assignment, onStart, onView }) => {
         },
         LIVE: {
             badge: (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-black">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-pulse" />
                     LIVE
                 </span>
             ),
-            border: 'border-emerald-200 hover:border-emerald-300',
-            accent: 'bg-emerald-50',
+            border: 'border-slate-200 hover:border-emerald-300',
+            accent: 'bg-slate-50',
         },
         OVER: {
             badge: (
@@ -153,8 +153,8 @@ const TestCard = ({ assignment, onStart, onView }) => {
                         {t._count?.questions || 0} questions
                     </span>
                     {status === 'COMPLETED' && assignment.score !== null && (
-                        <span className="flex items-center gap-1.5 text-indigo-600 font-bold">
-                            <Trophy size={13} /> Score: {assignment.score}
+                        <span className="flex items-center gap-1.5 text-slate-900 font-bold">
+                            <Trophy size={13} /> {t.resultsPublished ? `Score: ${assignment.score}` : 'Score: Awaiting Release'}
                         </span>
                     )}
                     {status === 'UPCOMING' && t.startDate && (
@@ -177,7 +177,7 @@ const TestCard = ({ assignment, onStart, onView }) => {
                         <CountdownBadge
                             targetMs={new Date(t.endDate).getTime()}
                             prefix="Closes in"
-                            colorClass="bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            colorClass="bg-slate-50 text-black border border-slate-200"
                         />
                     </div>
                 )}
@@ -186,7 +186,7 @@ const TestCard = ({ assignment, onStart, onView }) => {
                 {status === 'LIVE' && (
                     <button
                         onClick={onStart}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-br from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-sm hover:shadow-indigo-200 hover:-translate-y-px transition-all"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-br from-slate-900 to-violet-600 hover:from-slate-500 hover:to-violet-500 shadow-sm hover:shadow-slate-300 hover:-translate-y-px transition-all"
                     >
                         <PlayCircle size={17} /> Start Test
                         <ChevronRight size={15} className="ml-auto opacity-70" />
@@ -200,10 +200,11 @@ const TestCard = ({ assignment, onStart, onView }) => {
                 {(status === 'COMPLETED' || status === 'OVER') && (
                     <button
                         onClick={onView}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 hover:-translate-y-px transition-all"
+                        disabled={status === 'COMPLETED' && !t.resultsPublished}
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 hover:-translate-y-px transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         <CheckCircle2 size={17} />
-                        {status === 'OVER' && assignment.status !== 'COMPLETED' ? 'View (Expired)' : 'View Results'}
+                        {status === 'OVER' && assignment.status !== 'COMPLETED' ? 'View (Expired)' : (status === 'COMPLETED' && !t.resultsPublished ? 'Awaiting Admin Release' : 'View Results')}
                     </button>
                 )}
             </div>
@@ -275,7 +276,7 @@ const UserDashboard = () => {
     const completedList = classified.filter((a) => a._derived === 'COMPLETED' || a._derived === 'OVER');
 
     const tabs = [
-        { id: 'live',      label: 'Live',      icon: Zap,           color: 'text-emerald-600', list: liveList },
+        { id: 'live',      label: 'Live',      icon: Zap,           color: 'text-slate-900', list: liveList },
         { id: 'upcoming',  label: 'Upcoming',   icon: CalendarClock, color: 'text-amber-600',   list: upcomingList },
         { id: 'completed', label: 'Completed',  icon: CheckCircle2,  color: 'text-slate-600',   list: completedList },
     ];
@@ -283,13 +284,19 @@ const UserDashboard = () => {
     const currentList = tabs.find((t) => t.id === activeTab)?.list || [];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-indigo-50/30">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-slate-50/30">
             {/* Navbar */}
             <nav className="bg-white/80 backdrop-blur border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-20">
-                <div className="text-xl font-black text-indigo-600 flex items-center gap-2 tracking-tight">
+                <div className="text-xl font-black text-slate-900 flex items-center gap-2 tracking-tight">
                     <Code size={22} /> Antigravity
                 </div>
                 <div className="flex items-center gap-4">
+                    <button
+                        onClick={() => alert("Contact Admin: support@antigravity.com")}
+                        className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm text-slate-600 bg-white hover:bg-slate-50 transition-colors border border-slate-200"
+                    >
+                        Contact Admin
+                    </button>
                     <div className="text-right hidden sm:block">
                         <p className="text-sm font-semibold text-slate-800">{user?.name || user?.email}</p>
                         <p className="text-xs text-slate-400">Candidate Portal</p>
@@ -312,7 +319,7 @@ const UserDashboard = () => {
 
                 {loading ? (
                     <div className="flex flex-col items-center justify-center py-24 text-slate-400">
-                        <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-4" />
+                        <div className="w-10 h-10 border-4 border-slate-300 border-t-slate-900 rounded-full animate-spin mb-4" />
                         <p className="text-sm font-medium">Loading your tests...</p>
                     </div>
                 ) : assignments.length === 0 ? (

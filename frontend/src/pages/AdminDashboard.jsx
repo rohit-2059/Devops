@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { LogOut, Users, UserPlus, Upload, LayoutDashboard, ClipboardList, Settings, Terminal, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LogOut, Users, UserPlus, Upload, LayoutDashboard, ClipboardList, Settings as SettingsIcon, Terminal, ChevronLeft, ChevronRight } from 'lucide-react';
 import TestManagement from '../components/TestManagement';
+import UserDirectory from '../components/UserDirectory';
+import Settings from '../components/Settings';
 
 const AdminDashboard = () => {
     const navigate = useNavigate();
@@ -41,11 +43,11 @@ const AdminDashboard = () => {
         { id: 'overview', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
         { id: 'tests', label: 'Test Management', icon: <ClipboardList size={20} /> },
         { id: 'users', label: 'User Directory', icon: <Users size={20} /> },
-        { id: 'settings', label: 'Settings', icon: <Settings size={20} /> }
+        { id: 'settings', label: 'Settings', icon: <SettingsIcon size={20} /> }
     ];
 
     return (
-        <div className="min-h-screen bg-[#f9fafb] flex text-slate-900 font-sans">
+        <div className="min-h-screen bg-[#f9fafb] flex text-slate-900 font-sans transition-colors duration-300">
             {/* Collapsible Sidebar */}
             <aside className={`bg-white border-r border-slate-200 fixed inset-y-0 left-0 flex flex-col z-20 transition-all duration-300 ${isSidebarCollapsed ? 'w-[72px]' : 'w-64'}`}>
                 
@@ -125,7 +127,7 @@ const AdminDashboard = () => {
 
             {/* Main Content Area */}
             <main className={`flex-1 transition-all duration-300 min-h-screen ${isSidebarCollapsed ? 'ml-[72px]' : 'ml-64'}`}>
-                <header className="h-[72px] px-8 border-b border-slate-200 bg-white sticky top-0 z-10 flex items-center justify-between">
+                <header className="h-[72px] px-8 border-b border-slate-200 bg-white sticky top-0 z-10 flex items-center justify-between transition-colors duration-300">
                     <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
                         {navItems.find(item => item.id === activeTab)?.label}
                     </h1>
@@ -199,14 +201,17 @@ const AdminDashboard = () => {
                         </div>
                     )}
 
-                    {/* Users / Settings Placeholders */}
-                    {(activeTab === 'users' || activeTab === 'settings') && (
-                        <div className="flex flex-col items-center justify-center py-32 text-center animate-in fade-in slide-in-from-bottom-2 duration-500">
-                            <div className="w-16 h-16 bg-white border border-slate-200 shadow-sm rounded-sm flex items-center justify-center mb-6 text-slate-400">
-                                {activeTab === 'users' ? <Users size={28} /> : <Settings size={28} />}
-                            </div>
-                            <h2 className="text-2xl font-light text-slate-900 mb-3 tracking-tight">Module Under Construction</h2>
-                            <p className="text-slate-500 text-sm max-w-md">This operational view is currently being integrated into the main pipeline.</p>
+                    {/* User Directory Tab */}
+                    {activeTab === 'users' && (
+                        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+                            <UserDirectory />
+                        </div>
+                    )}
+
+                    {/* Settings Tab */}
+                    {activeTab === 'settings' && (
+                        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+                            <Settings />
                         </div>
                     )}
                 </div>

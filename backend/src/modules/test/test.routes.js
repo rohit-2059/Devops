@@ -7,6 +7,7 @@ import {
     getAllTests,
     assignUsers, 
     publishTest,
+    publishResults,
     deleteTest,
     getAssignedTestsForUser,
     submitAssignmentResult,
@@ -28,6 +29,7 @@ router.put("/:id", updateTest);
 router.post("/:id/questions", addQuestions);
 router.post("/:id/assign", assignUsers);
 router.put("/:id/publish", publishTest);
+router.put("/:id/publish-results", publishResults);
 router.put("/:id/cancel", cancelTest);
 router.delete("/:id", deleteTest);
 router.put("/assignments/:assignmentId/start", markAssignmentStarted);

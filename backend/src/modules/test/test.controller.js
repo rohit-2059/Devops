@@ -265,6 +265,23 @@ export const publishTest = async (req, res) => {
   }
 };
 
+// Endpoint to publish results
+export const publishResults = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const test = await prisma.test.update({
+      where: { id: Number(id) },
+      data: { resultsPublished: true }
+    });
+
+    res.status(200).json({ message: "Test results published successfully", test });
+  } catch (error) {
+    console.error("Publish Results Error:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
 export const deleteTest = async (req, res) => {
   const { id } = req.params;
   try {
